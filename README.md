@@ -8,6 +8,8 @@ Sistema completo de gerenciamento de TI com backend Node.js + MongoDB e frontend
 ![React](https://img.shields.io/badge/react-18.2.0-blue.svg)
 ![TypeScript](https://img.shields.io/badge/typescript-5.2.2-blue.svg)
 
+> Projeto de portfólio em evolução. Pull requests executam instalação e build no GitHub Actions; pendências existentes de tipagem permanecem visíveis até sua correção. Consulte [SECURITY.md](SECURITY.md) antes de publicar uma instância.
+
 ## 📋 Índice
 
 - [Visão Geral](#visão-geral)
@@ -124,7 +126,7 @@ O **Sistema Integrado de Gestão de TI** é uma plataforma web completa que reú
 
 ```bash
 # 1. Clone o repositório (ou use os arquivos existentes)
-cd V0
+cd AntgravityProjeto
 
 # 2. Instalar dependências do backend
 cd backend
@@ -161,8 +163,8 @@ mongosh
 #### Opção B - MongoDB Atlas (Cloud - Recomendado)
 1. Crie conta em https://www.mongodb.com/cloud/atlas/register
 2. Crie um cluster gratuito (M0)
-3. Configure usuário e senha
-4. Adicione seu IP na whitelist (ou 0.0.0.0/0)
+3. Configure um usuário exclusivo para a aplicação, com o menor privilégio necessário
+4. Autorize somente os endereços IP que realmente precisam acessar o cluster
 5. Copie a connection string
 6. Cole em `backend/.env`:
 ```env
@@ -211,7 +213,7 @@ V0/
 │   │   ├── routes/            # Rotas da API
 │   │   ├── utils/             # Utilitários (cron, seed)
 │   │   └── server.js          # Servidor principal
-│   ├── .env                   # Variáveis de ambiente
+│   ├── .env.example           # Modelo de variáveis; o .env real não é versionado
 │   ├── package.json
 │   └── README.md
 │
